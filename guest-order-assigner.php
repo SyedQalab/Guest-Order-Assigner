@@ -355,6 +355,21 @@ function goa_create_customer_for_guest_order( $order ) {
 		}
 	}
 
+	// Seed the billing profile during account creation, not when reusing an account.
+	$new_customer_data['meta_input'] = array(
+		'billing_first_name' => $new_customer_data['first_name'],
+		'billing_last_name'  => $new_customer_data['last_name'],
+		'billing_company'    => $order->get_billing_company( 'edit' ),
+		'billing_address_1'  => $order->get_billing_address_1( 'edit' ),
+		'billing_address_2'  => $order->get_billing_address_2( 'edit' ),
+		'billing_city'       => $order->get_billing_city( 'edit' ),
+		'billing_state'      => $order->get_billing_state( 'edit' ),
+		'billing_postcode'   => $order->get_billing_postcode( 'edit' ),
+		'billing_country'    => $order->get_billing_country( 'edit' ),
+		'billing_email'      => $email,
+		'billing_phone'      => $order->get_billing_phone( 'edit' ),
+	);
+
 	$customer_id = wc_create_new_customer(
 		$email,
 		$username,
