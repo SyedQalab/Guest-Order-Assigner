@@ -4,7 +4,7 @@ Tags: woocommerce, orders, guest checkout, assign orders
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.0.3.8
+Stable tag: 1.0.3.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,6 +103,10 @@ Yes. Enable automatic account creation from the plugin settings. When enabled, g
 1. n/a
 
 == Changelog ==
+
+= 1.0.3.9 =
+* Hardened deactivation feedback with permission checks and stricter input validation.
+* Deactivation feedback now includes the plugin version and site details.
 
 = 1.0.3.8 =
 * Updated WordPress compatibility metadata after testing with WordPress 7.1.
