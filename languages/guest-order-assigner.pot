@@ -1,0 +1,256 @@
+# Copyright (C) 2026 Kazmi
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Guest Order Assigner 1.0.3.8\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/1.0.3.8\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-02T17:07:42+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: guest-order-assigner\n"
+
+#. Plugin Name of the plugin
+#: guest-order-assigner.php
+#: guest-order-assigner.php:784
+#: guest-order-assigner.php:796
+msgid "Guest Order Assigner"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: guest-order-assigner.php
+msgid "https://www.kazverse.com/plugins/guest-order-assigner"
+msgstr ""
+
+#. Description of the plugin
+#: guest-order-assigner.php
+msgid "Automatically attaches WooCommerce guest orders to matching user accounts by billing email."
+msgstr ""
+
+#. Author of the plugin
+#: guest-order-assigner.php
+msgid "Kazmi"
+msgstr ""
+
+#. Author URI of the plugin
+#: guest-order-assigner.php
+msgid "https://www.kazverse.com"
+msgstr ""
+
+#. translators: %s: checkout context
+#: guest-order-assigner.php:232
+#, php-format
+msgid "Processing guest order in the %s checkout flow."
+msgstr ""
+
+#: guest-order-assigner.php:239
+msgid "Order already belongs to a user account. No guest handling required."
+msgstr ""
+
+#: guest-order-assigner.php:247
+msgid "Account creation skipped: billing email is missing."
+msgstr ""
+
+#. translators: %d: user ID
+#: guest-order-assigner.php:263
+#, php-format
+msgid "Existing user found. Order assigned to user ID %d."
+msgstr ""
+
+#: guest-order-assigner.php:275
+msgid "No matching user found and automatic account creation is disabled."
+msgstr ""
+
+#. translators: %d: user ID
+#: guest-order-assigner.php:296
+#, php-format
+msgid "New customer account created and order assigned to user ID %d."
+msgstr ""
+
+#: guest-order-assigner.php:320
+msgid "Account creation failed: WooCommerce customer creation function is unavailable."
+msgstr ""
+
+#: guest-order-assigner.php:326
+msgid "Account creation failed: billing email is missing."
+msgstr ""
+
+#: guest-order-assigner.php:332
+msgid "Account creation skipped: a user with this billing email already exists."
+msgstr ""
+
+#: guest-order-assigner.php:371
+msgid "A matching user was created by another process. Using the existing account."
+msgstr ""
+
+#. translators: %s: error message
+#: guest-order-assigner.php:379
+#, php-format
+msgid "Account creation failed: %s"
+msgstr ""
+
+#: guest-order-assigner.php:391
+msgid "Account creation failed: the new user could not be loaded."
+msgstr ""
+
+#. translators: %d: customer ID
+#: guest-order-assigner.php:399
+#, php-format
+msgid "Customer account created successfully. User ID: %d."
+msgstr ""
+
+#: guest-order-assigner.php:422
+msgid "New account email was already triggered for this order, so it was not sent again."
+msgstr ""
+
+#: guest-order-assigner.php:427
+msgid "New account email failed: WooCommerce mailer is unavailable."
+msgstr ""
+
+#: guest-order-assigner.php:436
+msgid "New account email failed: WooCommerce new account email class was not found."
+msgstr ""
+
+#: guest-order-assigner.php:441
+msgid "New account email was not sent because it is disabled in WooCommerce email settings."
+msgstr ""
+
+#: guest-order-assigner.php:474
+msgid "WooCommerce new account email was sent with a password setup link."
+msgstr ""
+
+#: guest-order-assigner.php:480
+msgid "WooCommerce new account email was triggered, but wp_mail returned false."
+msgstr ""
+
+#: guest-order-assigner.php:484
+msgid "WooCommerce new account email notification ran, but no email send result was captured."
+msgstr ""
+
+#: guest-order-assigner.php:508
+msgid "Guest Order Assigner debug:"
+msgstr ""
+
+#: guest-order-assigner.php:512
+msgid "Error: "
+msgstr ""
+
+#: guest-order-assigner.php:749
+msgid "Settings"
+msgstr ""
+
+#: guest-order-assigner.php:762
+#: guest-order-assigner.php:894
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: guest-order-assigner.php:772
+msgid "Guest Order Assigner settings saved."
+msgstr ""
+
+#: guest-order-assigner.php:779
+#: guest-order-assigner.php:921
+#: guest-order-assigner.php:922
+msgid "Guest Order Assigner Settings"
+msgstr ""
+
+#: guest-order-assigner.php:785
+msgid "Streamline your WooCommerce order management"
+msgstr ""
+
+#: guest-order-assigner.php:793
+msgid "Plugin Active & Working"
+msgstr ""
+
+#: guest-order-assigner.php:795
+msgid "Since "
+msgstr ""
+
+#: guest-order-assigner.php:797
+msgid " is already active. All existing guest orders have already been attached to their matching user accounts, and any future guest checkouts will continue to be automatically linked based on billing email."
+msgstr ""
+
+#: guest-order-assigner.php:806
+msgid "Need Custom Development?"
+msgstr ""
+
+#: guest-order-assigner.php:808
+msgid "Hire expert WordPress designers and developers from "
+msgstr ""
+
+#: guest-order-assigner.php:809
+#: guest-order-assigner.php:1037
+msgid "Kazverse"
+msgstr ""
+
+#: guest-order-assigner.php:810
+msgid " for your next project."
+msgstr ""
+
+#: guest-order-assigner.php:817
+msgid "Guest Account Creation"
+msgstr ""
+
+#: guest-order-assigner.php:818
+msgid "Choose whether Guest Order Assigner should create a customer account when a guest places an order with an email address that does not already belong to a user."
+msgstr ""
+
+#: guest-order-assigner.php:832
+msgid "Automatically create customer accounts for guest orders"
+msgstr ""
+
+#: guest-order-assigner.php:833
+msgid "Customers will receive the standard WooCommerce account email so they can set their password."
+msgstr ""
+
+#: guest-order-assigner.php:845
+msgid "Show account creation debug messages on the frontend"
+msgstr ""
+
+#: guest-order-assigner.php:846
+msgid "Use this only while testing. Debug messages will appear on the order received page."
+msgstr ""
+
+#: guest-order-assigner.php:850
+msgid "Save Settings"
+msgstr ""
+
+#: guest-order-assigner.php:857
+msgid "Automatic Order Assignment"
+msgstr ""
+
+#: guest-order-assigner.php:858
+msgid "Seamlessly connects guest orders to customer accounts when they register or login, based on matching email addresses."
+msgstr ""
+
+#: guest-order-assigner.php:863
+msgid "Historical Order Recovery"
+msgstr ""
+
+#: guest-order-assigner.php:864
+msgid "Automatically back-fills historic guest orders when customers create accounts, ensuring complete order history."
+msgstr ""
+
+#: guest-order-assigner.php:869
+msgid "Real-time Processing"
+msgstr ""
+
+#: guest-order-assigner.php:870
+msgid "Orders are processed and assigned instantly without any manual intervention or delays."
+msgstr ""
+
+#: guest-order-assigner.php:875
+msgid "Secure & Reliable"
+msgstr ""
+
+#: guest-order-assigner.php:876
+msgid "Built with WordPress and WooCommerce best practices, ensuring data integrity and security."
+msgstr ""
+
+#: guest-order-assigner.php:1036
+msgid "Need custom WordPress development? Hire expert designers and developers from "
+msgstr ""
