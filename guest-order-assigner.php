@@ -979,18 +979,31 @@ add_action( 'wp_ajax_goa_deactivation_feedback', 'goa_handle_deactivation_feedba
 function goa_handle_deactivation_feedback() {
 	check_ajax_referer( 'goa_deactivation_feedback', 'nonce' );
 
-	$reason  = isset( $_POST['reason'] ) ? sanitize_text_field( wp_unslash( $_POST['reason'] ) ) : '';
-	$details = isset( $_POST['details'] ) ? sanitize_textarea_field( wp_unslash( $_POST['details'] ) ) : '';
+	if ( ! current_user_can( 'deactivate_plugin', GOA_PLUGIN_BASENAME ) ) {
+		wp_send_json_error( null, 403 );
+	}
 
-	$site_url    = home_url();
-	$admin_email = 'contact@kazverse.com';
-	$subject     = 'Guest Order Assigner Deactivation Feedback';
-	$message     = "Reason: $reason\nDetails: $details\nSite URL: $site_url";
-	$headers     = array(
-		'From: Guest Order Assigner <guestorder@kazverse.com>',
+	$reason  = isset( $_POST['reason'] ) && is_string( $_POST['reason'] ) ? sanitize_key( wp_unslash( $_POST['reason'] ) ) : '';
+	$details = isset( $_POST['details'] ) && is_string( $_POST['details'] ) ? sanitize_textarea_field( wp_unslash( $_POST['details'] ) ) : '';
+	if ( ! in_array( $reason, array( 'temporary', 'not-working', 'found-better', 'missing-feature', 'other' ), true ) || ( 'other' === $reason && '' === trim( $details ) ) ) {
+		wp_send_json_error( null, 400 );
+	}
+
+	$plugin_data = get_file_data( __FILE__, array( 'version' => 'Version' ) );
+	$site_email  = sanitize_email( get_option( 'admin_email', '' ) );
+	$user_email  = sanitize_email( wp_get_current_user()->user_email );
+	$message     = sprintf(
+		"Reason: %s\nDetails: %s\nSite URL: %s\nPlugin version: %s\nSite admin email: %s\nDeactivating user email: %s",
+		$reason,
+		$details,
+		home_url(),
+		$plugin_data['version'],
+		$site_email,
+		$user_email
 	);
 
-	wp_mail( $admin_email, $subject, $message, $headers );
+	// Let the site's mail configuration choose its deliverable From address.
+	wp_mail( 'contact@kazverse.com', 'Guest Order Assigner Deactivation Feedback', $message );
 
 	wp_send_json_success();
 }
