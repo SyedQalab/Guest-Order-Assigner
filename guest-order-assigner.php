@@ -21,7 +21,6 @@ define( 'GOA_AUTO_CREATE_ACCOUNT_OPTION', 'goa_auto_create_account_enabled' );
 define( 'GOA_FRONTEND_DEBUG_OPTION', 'goa_frontend_debug_enabled' );
 define( 'GOA_DEBUG_MESSAGES_META', '_goa_frontend_debug_messages' );
 define( 'GOA_ORDER_PROCESSED_META', '_goa_guest_checkout_processed' );
-define( 'GOA_NEW_ACCOUNT_EMAIL_SENT_META', '_goa_new_account_email_sent' );
 define( 'GOA_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 
 /**
@@ -305,8 +304,7 @@ function goa_process_guest_order_after_checkout( $order, $context = 'unknown' ) 
 /**
  * Create a WooCommerce customer account from a guest order.
  *
- * Uses an empty password so WooCommerce generates one. We then trigger the
- * standard WooCommerce new account email with password_generated = true.
+ * Let WooCommerce generate the password and send its standard new-account email.
  *
  * @param WC_Order $order Order object.
  * @return WP_User|false
@@ -401,88 +399,7 @@ function goa_create_customer_for_guest_order( $order ) {
 		)
 	);
 
-	goa_send_new_account_email( $customer_id, $order );
-
 	return $user;
-}
-
-/**
- * Trigger WooCommerce's standard new-account email once.
- *
- * @param int      $customer_id Customer ID.
- * @param WC_Order $order       Order object.
- * @return bool
- */
-function goa_send_new_account_email( $customer_id, $order ) {
-	if ( ! $order instanceof WC_Order ) {
-		return false;
-	}
-
-	if ( 'yes' === $order->get_meta( GOA_NEW_ACCOUNT_EMAIL_SENT_META, true ) ) {
-		goa_add_order_debug_message( $order, __( 'New account email was already triggered for this order, so it was not sent again.', 'guest-order-assigner' ) );
-		return true;
-	}
-
-	if ( ! function_exists( 'WC' ) || ! WC() ) {
-		goa_add_order_debug_message( $order, __( 'New account email failed: WooCommerce mailer is unavailable.', 'guest-order-assigner' ), 'error' );
-		return false;
-	}
-
-	$mailer = WC()->mailer();
-	$emails = ( is_object( $mailer ) && method_exists( $mailer, 'get_emails' ) ) ? $mailer->get_emails() : array();
-	$email  = isset( $emails['WC_Email_Customer_New_Account'] ) ? $emails['WC_Email_Customer_New_Account'] : null;
-
-	if ( ! is_object( $email ) || ! method_exists( $email, 'trigger' ) ) {
-		goa_add_order_debug_message( $order, __( 'New account email failed: WooCommerce new account email class was not found.', 'guest-order-assigner' ), 'error' );
-		return false;
-	}
-
-	if ( method_exists( $email, 'is_enabled' ) && ! $email->is_enabled() ) {
-		goa_add_order_debug_message( $order, __( 'New account email was not sent because it is disabled in WooCommerce email settings.', 'guest-order-assigner' ), 'error' );
-		return false;
-	}
-
-	$sent = null;
-
-	$capture_email_result = function ( $return, $email_id ) use ( &$sent ) {
-		if ( 'customer_new_account' === $email_id ) {
-			$sent = (bool) $return;
-		}
-	};
-
-	add_action( 'woocommerce_email_sent', $capture_email_result, 10, 2 );
-
-	/*
-	 * Trigger WooCommerce's normal new-customer notification flow.
-	 * Third argument MUST be true so the email template includes the password setup link.
-	 */
-	do_action(
-		'woocommerce_created_customer_notification',
-		$customer_id,
-		array(
-			'user_pass' => '',
-		),
-		true
-	);
-
-	remove_action( 'woocommerce_email_sent', $capture_email_result, 10 );
-
-	if ( true === $sent ) {
-		$order->update_meta_data( GOA_NEW_ACCOUNT_EMAIL_SENT_META, 'yes' );
-		$order->save();
-
-		goa_add_order_debug_message( $order, __( 'WooCommerce new account email was sent with a password setup link.', 'guest-order-assigner' ) );
-
-		return true;
-	}
-
-	if ( false === $sent ) {
-		goa_add_order_debug_message( $order, __( 'WooCommerce new account email was triggered, but wp_mail returned false.', 'guest-order-assigner' ), 'error' );
-		return false;
-	}
-
-	goa_add_order_debug_message( $order, __( 'WooCommerce new account email notification ran, but no email send result was captured.', 'guest-order-assigner' ), 'error' );
-	return false;
 }
 
 /**

@@ -103,34 +103,6 @@ msgstr ""
 msgid "Customer account created successfully. User ID: %d."
 msgstr ""
 
-#: guest-order-assigner.php:422
-msgid "New account email was already triggered for this order, so it was not sent again."
-msgstr ""
-
-#: guest-order-assigner.php:427
-msgid "New account email failed: WooCommerce mailer is unavailable."
-msgstr ""
-
-#: guest-order-assigner.php:436
-msgid "New account email failed: WooCommerce new account email class was not found."
-msgstr ""
-
-#: guest-order-assigner.php:441
-msgid "New account email was not sent because it is disabled in WooCommerce email settings."
-msgstr ""
-
-#: guest-order-assigner.php:474
-msgid "WooCommerce new account email was sent with a password setup link."
-msgstr ""
-
-#: guest-order-assigner.php:480
-msgid "WooCommerce new account email was triggered, but wp_mail returned false."
-msgstr ""
-
-#: guest-order-assigner.php:484
-msgid "WooCommerce new account email notification ran, but no email send result was captured."
-msgstr ""
-
 #: guest-order-assigner.php:508
 msgid "Guest Order Assigner debug:"
 msgstr ""
