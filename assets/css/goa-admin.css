@@ -175,6 +175,48 @@
   line-height: 1.6;
 }
 
+.goa-settings-card {
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  border-radius: 8px;
+  margin: 0 30px 5px;
+  padding: 24px;
+}
+
+.goa-settings-card h3 {
+  margin: 0 0 8px;
+  color: #1d2327;
+  font-size: 1.25em;
+}
+
+.goa-settings-card > p {
+  color: #646970;
+  margin: 0 0 18px;
+  max-width: 760px;
+}
+
+.goa-toggle-row {
+  align-items: flex-start;
+  display: flex;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.goa-toggle-row input {
+  margin-top: 2px;
+}
+
+.goa-toggle-row span {
+  display: block;
+}
+
+.goa-toggle-row small {
+  color: #646970;
+  display: block;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
 .goa-stats-section {
   background: #fff;
   border: 1px solid #c3c4c7;

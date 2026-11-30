@@ -60,7 +60,7 @@ jQuery(document).ready(function ($) {
       }
 
       if (reason === "other" && !details) {
-        alert("Please provide details for deactivating.");
+        alert("Please provide details for 'Other'.");
         return false;
       }
 
@@ -110,14 +110,21 @@ jQuery(document).ready(function ($) {
     });
   });
 
+  // $(document).on("click", ".goa-promo-notice .notice-dismiss", function () {
+  //   $.ajax({
+  //     url: goaDeactivation.goaPromo.ajaxUrl,
+  //     type: "POST",
+  //     data: {
+  //       action: "goa_dismiss_promo_notice",
+  //       nonce: goaDeactivation.deactivationNonce,
+  //     },
+  //   });
+  // });
+
   $(document).on("click", ".goa-promo-notice .notice-dismiss", function () {
-    $.ajax({
-      url: ajaxurl,
-      type: "POST",
-      data: {
-        action: "goa_dismiss_promo_notice",
-        nonce: goaPromo.deactivationNonce,
-      },
+    $.post(goaDeactivation.goaPromo.ajaxUrl, {
+      action: goaDeactivation.goaPromo.dismissAction,
+      nonce: goaDeactivation.goaPromo.promoNonce,
     });
   });
 });
